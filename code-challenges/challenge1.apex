@@ -4,14 +4,20 @@ public virtual class AccountSelector {
     }
 }
 
-public class OpportunityDiscountCalculator {
+public interface OpportunityDiscountCalculatorIntf {
+    Decimal calculateDiscount(Opportunity opp);
+}
+
+public class OpportunityDiscountCalculator
+    implements OpportunityDiscountCalculatorIntf {
+
     private AccountSelector accountSelector;
 
-    public OpportunityDiscountCalculator() {
-        this(new AccountSelector());
+    private OpportunityDiscountCalculator() {
+        // Intentionally blank
     }
 
-    public OpportunityDiscountCalculator(AccountSelector accountSelector) {
+    private OpportunityDiscountCalculator(AccountSelector accountSelector) {
         this.accountSelector = accountSelector;
     }
 
@@ -23,9 +29,15 @@ public class OpportunityDiscountCalculator {
             return 0.1;
         }
     }
+
+    public OpportunityDiscountCalculatorIntf newInstance(AccountSelector selector) {
+        return new OpportunityDiscountCalculator(selector);
+    }
 }
 
-@isTest
+@IsTest
 private class OpportunityDiscountCalculator_Test {
     // TODO: Write unit tests that will test this method's conditional behavior without inserting any data into the database.
 }
+
+// TODO: BONUS! How might OpportunityDiscountCalculator be changed to enable a consumer to implement and test definitively.
