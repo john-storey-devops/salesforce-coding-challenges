@@ -21,6 +21,7 @@ public class OpportunityDiscountCalculator
         this.accountSelector = accountSelector;
     }
 
+    // -------------------------------------------------------------------
     public Decimal calculateDiscount(Opportunity opp) {
         Account account = accountSelector.getAccountById(opp.AccountId);
         if (account.Rating == 'Hot') {
@@ -29,6 +30,7 @@ public class OpportunityDiscountCalculator
             return 0.1;
         }
     }
+    // -------------------------------------------------------------------
 
     public OpportunityDiscountCalculatorIntf newInstance(AccountSelector selector) {
         return new OpportunityDiscountCalculator(selector);
@@ -37,7 +39,7 @@ public class OpportunityDiscountCalculator
 
 @IsTest
 private class OpportunityDiscountCalculator_Test {
-    // TODO: Write unit tests that will test this method's conditional behavior without inserting any data into the database.
+    // TODO: Write unit tests for the calculateDiscount method.
+    //       EXTRA CREDIT, if done without SOQL or DML operations.
 }
 
-// TODO: BONUS! How might OpportunityDiscountCalculator be changed to enable a consumer to implement and test definitively.
