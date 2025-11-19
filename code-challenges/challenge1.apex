@@ -32,7 +32,7 @@ public class OpportunityDiscountCalculator
     }
     // -------------------------------------------------------------------
 
-    public OpportunityDiscountCalculatorIntf newInstance(AccountSelector selector) {
+    public static OpportunityDiscountCalculatorIntf newInstance(AccountSelector selector) {
         return new OpportunityDiscountCalculator(selector);
     }
 }
